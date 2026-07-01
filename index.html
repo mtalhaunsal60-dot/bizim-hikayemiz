@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bize Özel</title>
+    
+    <!-- iPhone Uygulama Modu Ayarları (Safari Barlarını Gizler) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bize Özel">
+    <link rel="apple-touch-icon" href="icon.png"> <!-- Buraya bir uygulama ikonu koyabilirsin -->
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #f0e6ff 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 26px; color: #d63384; margin-bottom: 20px; font-weight: bold; }
+        h2 { font-size: 20px; color: #4a5568; margin-bottom: 30px; line-height: 1.4; }
+        p { font-size: 16px; color: #4a5568; line-height: 1.6; }
+
+        .btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: 0.2s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .option-btn {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            color: #4a5568;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option-btn:active { background: #edf2f7; }
+
+        /* Hata Mesajı Bölümü */
+        .error-message {
+            font-size: 50px;
+            margin-top: 20px;
+            color: #e53e3e;
+            display: none;
+            animation: bounce 0.3s ease infinite alternate;
+        }
+
+        @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        /* Ana Menü Bölümü */
+        .menu-row { display: flex; width: 100%; height: 150px; gap: 15px; }
+        .menu-box {
+            flex: 1;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .left-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .right-box { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); }
+
+        /* İçerik Ekranları */
+        .content-area {
+            width: 100%;
+            height: 80%;
+            overflow-y: auto;
+            text-align: left;
+            padding: 10px;
+        }
+        .back-btn { margin-top: 20px; background: #718096; }
+
+        /* Görsel Kartları */
+        .card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .card-text { font-size: 14px; color: #4a5568; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- EKRAN 1: BAŞLANGIÇ -->
+    <div id="screen-start" class="screen active">
+        <h1>aşkım, sevgilim hoş geldin</h1>
+        <h2 style="margin-bottom: 40px;">şimdi sana 3 tane sorum var. Bakalım ilişkimiz ne kadar güçlü?</h2>
+        <button class="btn" onclick="nextScreen('screen-q1')">Başla</button>
+    </div>
+
+    <!-- EKRAN 2: SORU 1 -->
+    <div id="screen-q1" class="screen">
+        <h1>Biliyorum bu biraz kolay</h1>
+        <h2>Beni ilk nerede gördün? 🤔</h2>
+        <button class="option-btn" onclick="wrongAnswer('q1')">Tuvalet</button>
+        <button class="option-btn" onclick="wrongAnswer('q1')">Konferans Salonu</button>
+        <button class="option-btn" onclick="correctAnswer('screen-q1', 'screen-q2')">Basket Sahası</button>
+        <div id="error-q1" class="error-message">:(</div>
+    </div>
+
+    <!-- EKRAN 3: SORU 2 -->
+    <div id="screen-q2" class="screen">
+        <h1>Bu da bir tık kolay gibimsi</h1>
+        <h2>İlk buluşmada nereye gittik? 🗺️</h2>
+        <button class="option-btn" onclick="wrongAnswer('q2')">Yenikapı</button>
+        <button class="option-btn" onclick="correctAnswer('screen-q2', 'screen-q3')">Bakırköy</button>
+        <button class="option-btn" onclick="wrongAnswer('q2')">Bağcılar</button>
+        <div id="error-q2" class="error-message">:(</div>
+    </div>
+
+    <!-- EKRAN 4: SORU 3 -->
+    <div id="screen-q3" class="screen">
+        <h1>Hatırlayamacağına eminim :)</h1>
+        <h2>Sevgili olduğumuzda, Instagram'da ilk fotoğrafımızı paylaştığımız saat kaçtı? ⏰</h2>
+        <button class="option-btn" onclick="correctAnswer('screen-q3', 'screen-menu')">23.58</button>
+        <button class="option-btn" onclick="wrongAnswer('q3')">22.40</button>
+        <button class="option-btn" onclick="wrongAnswer('q3')">00.31</button>
+        <div id="error-q3" class="error-message">:(</div>
+    </div>
+
+    <!-- EKRAN 5: ANA MENÜ (SAĞ - SOL BUTONLAR) -->
+    <div id="screen-menu" class="screen">
+        <h1>Süpersin be, boşuna sevgilim değilsin :)🎉</h1>
+        <h2 style="margin-bottom: 40px;">Bütün soruları doğru bildin. Şimdi senin için hazırladığım 2 adet butona basabilirsin hangisini merak ediyorsan:</h2>
+        <div class="menu-row">
+            <div class="menu-box left-box" onclick="nextScreen('screen-left')">Yazılar</div>
+            <div class="menu-box right-box" onclick="nextScreen('screen-right')">Anılarım</div>
+        </div>
+    </div>
+
+    <!-- EKRAN 6: SOL BUTON (SADECE METİN) -->
+    <div id="screen-left" class="screen">
+        <h1>Sadece Biz ✉️</h1>
+        <div class="content-area">
+            <p><strong>Sevgili Sevgilim Reyhan </strong></p><br>
+            <p>Seninle geçen her an, hayatımın en güzel parçası. İlk günden bugüne bana kattığın her şey için teşekkür ederim.</p><br>
+            <p>Basket sahasındaki o ilk andan, Bakırköy'deki ilk yürüyüşümüze kadar her saniye aklımda...</p>
+            <p>sahada otururken o birkaç kişşinin arasında çok ilgimi çekmiştin aslında, çok sessizdin ve çekiyordun beni. Gerçekten merak ediyordum seni ilk gördüğümden sonra ciddi anlamda sigara içmeye seni görmek için gittiğim kesindir yani. sonra arada sırada kantinde göryordum mutlu oluyordum bizim alt kattq tuval yaparken koridorda hep enin yanından geçiyordum hatta sizin katta volta atıyordum ciddi anlamda ilgimi çekiyordun gelelim ilk konuşmaya telefonuma gün içinde bildirim düştü yeni bir takipçi Reyhan diye bir istek merak ettim sonra kabul ettim yiğenlerimi paylaştığım storiye yanıt vermiştin o gece biz çok konuştuk işsiz gibi chatte oyun bulduk oyun oynadık geceye kadar ve oyun bitikten sonra hatt inaatlaşmıştık senine sen kaybetmiştin sabah uyandığımda yazsam mı diye düşünöütüm telefonuma bakınca senin oyun oynadığını gördüm çok mutlu oldum çok rahatladım dedim sohbetimşiz güzel güzel olmasa ne ben sabah düşünürdüm ne de sabaha kadar oyun oynardık NE DE sen sabah oyuna tekrar girerdin of ben duygulandım sanarım daha çok şey yapacağım ondan dolayı öpüyorum seni kocaman kalp kalp kalp kalp 
+            <p>
+            
+        </div>
+        <button class="btn back-btn" onclick="backToMenu('screen-left')">Geri Dön</button>
+    </div>
+
+    <!-- EKRAN 7: ANILARIMIZ (GÖRSELLER VE YAZILAR) -->
+    <div id="screen-right" class="screen">
+        <h1>Anılarımız 📸</h1>
+        <div class="content-area">
+            
+            <!-- Fotoğraf 1: image.png -->
+            <div class="card">
+                <img src="foto1.jpg" alt="Anı 1">
+                <div class="card-text">Denizin o taze kokusu, yüzüne vuran rüzgar... Gözlerini kapatıp o anın huzurunu içine çekişini hiç unutmayacağım. ❤️</div>
+            </div>
+
+            <!-- Fotoğraf 2: image_2.png -->
+            <div class="card">
+                <img src="foto2.jpg" alt="Anı 2">
+                <div class="card-text">En güzel gün batımları seninle başlar, seninle biter. Birbirimize en yakıştığımız karelerden biri... ❤️🌍</div>
+            </div>
+
+            <!-- Fotoğraf 3: image_3.png -->
+            <div class="card">
+                <img src="foto3.jpg" alt="Anı 3">
+                <div class="card-text">Arkadaki o muhteşem gün batımı ve şehrin ışıkları bile senin yanındayken sönük kalıyor. ✨</div>
+            </div>
+
+            <!-- Fotoğraf 4: image_4.png -->
+            <div class="card">
+                <img src="foto4.jpg" alt="Anı 4">
+                <div class="card-text">O tatlı şaşkınlığın ve ellerini yüzüne kapayışın... Bu anı gördükçe yüzümde hep kocaman bir gülümseme beliriyor. 😍</div>
+            </div>
+
+            <!-- Fotoğraf 5: image_5.png -->
+            <div class="card">
+                <img src="foto5.jpg" alt="Anı 5">
+                <div class="card-text">Şehrin silüetine karşı, rüzgarla dans eden saçların ve o huzurlu an... Her şeyiyle mükemmeldi. 🌬️</div>
+            </div>
+
+            <!-- Fotoğraf 6: image_6.png -->
+            <div class="card">
+                <img src="foto6.jpg" alt="Anı 6">
+                <div class="card-text">Oturup uzun uzun, hayattan, hayallerimizden konuştuğumuz o samimi anlar... 🥰</div>
+            </div>
+
+            <!-- Fotoğraf 7: image_7.png -->
+            <div class="card">
+                <img src="foto7.jpg" alt="Anı 7">
+                <div class="card-text">Gecenin karanlığında beliren yansımamız... Belki net değil ama aramızdaki o bağın ne kadar güçlü olduğunun bir kanıtı gibi. 🌌</div>
+            </div>
+
+        </div>
+        <button class="btn back-btn" onclick="backToMenu('screen-right')">Geri Dön</button>
+    </div>
+
+</div>
+
+<script>
+    // Ekran değiştirme fonksiyonu
+    function nextScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Menüye geri dönme fonksiyonu
+    function backToMenu(currentScreenId) {
+        document.getElementById(currentScreenId).classList.remove('active');
+        document.getElementById('screen-menu').classList.add('active');
+    }
+
+    // Doğru cevap verildiğinde çalışan fonksiyon
+    function correctAnswer(currentScreen, nextScreenId) {
+        // Varsa hata mesajını gizle
+        document.querySelectorAll('.error-message').forEach(e => e.style.display = 'none');
+        nextScreen(nextScreenId);
+    }
+
+    // Yanlış cevap verildiğinde çalışan fonksiyon
+    function wrongAnswer(questionId) {
+        // Sadece o soruya ait üzgün suratı gösterir
+        document.getElementById('error-' + questionId).style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
